@@ -72,6 +72,13 @@ canvas{display:block}
 .card input[type=range]{flex:1;min-width:0;accent-color:#ff5fae}
 .card .sb{height:30px;font-size:12px}
 .lv{display:flex;gap:6px;align-items:center;margin-bottom:10px;font-size:13px}
+#turn{display:none;position:fixed;inset:0;z-index:99;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px;text-align:center;background:linear-gradient(#35409b,#2a1445)}
+#turn.on{display:flex}
+#turn b{font-size:26px}
+#turn span{font-size:16px;opacity:.9}
+#turn small{font-size:13px;opacity:.65;max-width:300px}
+#turn .ph{transform-origin:32px 32px;animation:turnph 2.4s ease-in-out infinite}
+@keyframes turnph{0%,15%{transform:rotate(0)}55%,100%{transform:rotate(-90deg)}}
 </style>
 </head>
 <body>
@@ -81,7 +88,8 @@ canvas{display:block}
     <button class="rb" data-p="0" aria-label="Влево вверх"><svg viewBox="0 0 24 24"><path d="M18 18L6 6M6 15V6h9"/></svg></button>
     <button class="rb" data-p="1" aria-label="Влево вниз"><svg viewBox="0 0 24 24"><path d="M18 6L6 18M6 9v9h9"/></svg></button>
   </div>
-  <div id="stage"><div id="screen"><canvas id="cv"></canvas><div id="msg"></div></div><div id="ticker"><span>📱 Держите телефон вертикально &nbsp;→&nbsp; выключите автоповорот экрана &nbsp;→&nbsp; потом поверните телефон и играйте горизонтально &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;•&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;📱 Держите телефон вертикально &nbsp;→&nbsp; выключите автоповорот экрана &nbsp;→&nbsp; потом поверните телефон и играйте горизонтально &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;•&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></div></div>
+  <div id="turn"><svg viewBox="0 0 64 64" width="96" height="96"><g class="ph"><rect x="20" y="6" width="24" height="52" rx="5" fill="none" stroke="#ff9ad0" stroke-width="3"/><circle cx="32" cy="52" r="2" fill="#ff9ad0"/></g></svg><b>Поверните телефон</b><span>Игра идёт на весь экран в горизонтальном положении</span><small>Если экран не поворачивается, выключите блокировку ориентации в Пункте управления</small></div>
+  <div id="stage"><div id="screen"><canvas id="cv"></canvas><div id="msg"></div></div><div id="ticker"><span>❤ Ловите сердечки кнопками по краям экрана &nbsp;&nbsp;•&nbsp;&nbsp; Золотое сердце добавляет жизнь &nbsp;&nbsp;•&nbsp;&nbsp; Пропущенные сердца разбиваются &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;•&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;❤ Ловите сердечки кнопками по краям экрана &nbsp;&nbsp;•&nbsp;&nbsp; Золотое сердце добавляет жизнь &nbsp;&nbsp;•&nbsp;&nbsp; Пропущенные сердца разбиваются &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;•&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></div></div>
   <div class="side" id="right">
     <div class="top"><div id="lives" aria-label="Жизни">♥♥♥</div><div id="ctrl"><button class="sb" id="bStart" aria-label="Старт"><svg viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"/></svg>Старт</button><button class="sb" id="bPause" aria-label="Пауза"><svg viewBox="0 0 24 24"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg></button><button class="sb" id="bStop" aria-label="Стоп"><svg viewBox="0 0 24 24"><path d="M5 5h14v14H5z"/></svg></button><button class="sb" id="bSound" aria-label="Звук"></button><button class="sb" id="bSet" aria-label="Настройки"><svg viewBox="0 0 24 24"><path fill-rule="evenodd" d="M10 2h4l.6 2.8 1.7.7 2.4-1.6 2.8 2.8-1.6 2.4.7 1.7 2.8.6v4l-2.8.6-.7 1.7 1.6 2.4-2.8 2.8-2.4-1.6-1.7.7L14 22h-4l-.6-2.8-1.7-.7-2.4 1.6-2.8-2.8 1.6-2.4-.7-1.7L.6 14v-4l2.8-.6.7-1.7-1.6-2.4 2.8-2.8 2.4 1.6 1.7-.7zM12 8.5a3.5 3.5 0 100 7 3.5 3.5 0 000-7z"/></svg></button></div></div>
     <button class="rb" data-p="2" aria-label="Вправо вверх"><svg viewBox="0 0 24 24"><path d="M6 18L18 6M9 6h9v9"/></svg></button>
@@ -642,7 +650,9 @@ const viewSize=()=>{const d=document.documentElement,v=window.visualViewport;
   return[Math.min(...ok.map(a=>a[0])),Math.min(...ok.map(a=>a[1]))]};
 let seen='';
 function layout(){
-  const[vw,vh]=viewSize(),rot=vh>vw,w=rot?vh:vw,h=rot?vw:vh,a=$('app');
+  const[vw,vh]=viewSize(),rot=false,w=vw,h=vh,a=$('app');
+  const turn=vh>vw&&matchMedia('(pointer:coarse)').matches;$('turn').classList.toggle('on',turn);
+  if(turn&&state==='play'){state='pause';try{ui()}catch(_){}}
   seen=vw+'x'+vh;
   a.classList.toggle('rot',rot);
   if(a.style.width!==w+'px')a.style.width=w+'px';if(a.style.height!==h+'px')a.style.height=h+'px';
