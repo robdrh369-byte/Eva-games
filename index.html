@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#35409b">
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="icon-180.png">
-<meta name="apple-mobile-web-app-title" content="Принцесса Ева">
+<meta name="apple-mobile-web-app-title" content="Eva games">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -84,7 +84,7 @@ canvas{display:block}
 #how h2{font-size:24px;line-height:1.2;margin-bottom:10px}
 #how .hp{font-size:17px;line-height:1.35;margin-bottom:14px;color:#f3e6ff}
 #how .hbt{display:flex;gap:10px;justify-content:center;margin-top:8px}
-#how .hb{min-height:48px;padding:0 26px;border:0;border-radius:24px;background:#e8478f;color:#fff;font-size:19px;font-weight:700;cursor:pointer;touch-action:manipulation}
+#how .hb{min-height:48px;padding:0 18px;white-space:nowrap;border:0;border-radius:24px;background:#e8478f;color:#fff;font-size:19px;font-weight:700;cursor:pointer;touch-action:manipulation}
 #how .hb.big{min-height:60px;font-size:22px;padding:0 34px;box-shadow:0 0 0 4px #ff9ad055}
 #how .hb.ghost{background:#4a3a64}
 #how .hlink{display:inline-block;margin-top:12px;font-size:15px;color:#b9a6d6;text-decoration:underline;cursor:pointer}
@@ -96,6 +96,17 @@ canvas{display:block}
 #how .ic svg{width:26px;height:26px}
 #how .ic.tx{flex:0 0 auto;padding:0 8px;color:#0a7aff;font-weight:700;font-size:15px}
 #how .sm{display:block;font-size:13.5px;color:#cbb8e6;margin-top:2px}
+#how .hn{font-size:15px;color:#ffb3da;margin-bottom:4px;font-weight:700}
+#how .hpic2{display:flex;justify-content:center;align-items:center;min-height:110px;margin:6px 0 10px}
+.mk-ic{width:96px;height:96px;border-radius:22px;background:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 6px #ff9ad055}
+.mk-ic svg{width:60px;height:60px}
+.mk-menu{background:#f2f2f7;border-radius:14px;width:min(320px,90%);overflow:hidden;text-align:left;color:#111;font-size:17px}
+.mk-row{display:flex;justify-content:space-between;align-items:center;padding:12px 14px;background:#fff;border-bottom:1px solid #ddd;color:#999}
+.mk-row.hi{color:#111;font-weight:700;box-shadow:inset 0 0 0 3px #e8478f;border-radius:10px}
+.mk-row svg{width:24px;height:24px}
+.mk-bar{display:flex;justify-content:space-between;align-items:center;gap:6px;width:min(330px,94%);background:#f2f2f7;border-radius:14px;padding:12px 12px;color:#111;font-size:15px;white-space:nowrap}
+.mk-bar b{font-size:14px;white-space:nowrap}.mk-bar .add{color:#0a7aff;font-weight:700;font-size:18px;padding:4px 10px;border-radius:10px;box-shadow:0 0 0 3px #e8478f}
+.mk-bar .cn{color:#0a7aff}
 #harrow{position:fixed;width:54px;height:54px;display:none;pointer-events:none;z-index:121}
 #harrow.on{display:block}
 #harrow svg{width:100%;height:100%;filter:drop-shadow(0 0 6px #ff5fa8)}
@@ -121,7 +132,7 @@ canvas{display:block}
   <div id="how"><div class="hbox">
  <div class="hv" id="hvOpen"><h2 id="hoT">Откройте игру в Safari</h2><p class="hp" id="hoC">Поставить игру на экран можно только из Safari.</p><div class="hbt"><button class="hb big" id="hOpenB">Открыть в Safari</button></div><a class="hlink" id="hLater1">Позже</a></div>
  <div class="hv" id="hvFail"><h2>Не открылось?</h2><ol class="hsteps"><li><span class="num">1</span><div>Скопируйте ссылку<div class="hbt"><button class="hb" id="hCopy">Скопировать ссылку</button></div></div></li><li><span class="num">2</span><div>Откройте <b class="hBr">Safari</b></div></li><li><span class="num">3</span><div>Нажмите на адресную строку вверху и вставьте ссылку</div></li></ol><div class="hbt"><button class="hb ghost" id="hFailBack">Назад</button></div></div>
- <div class="hv" id="hvInst"><h2>Поставьте игру на экран</h2><ol class="hsteps" id="hiSteps"></ol><div class="hbt"><button class="hb" id="hDone">Готово, играть</button></div><a class="hlink" id="hLater2">Позже</a></div>
+ <div class="hv" id="hvInst"><div class="hn" id="hsN"></div><h2 id="hsT"></h2><div class="hpic2" id="hsPic"></div><p class="hp" id="hsC"></p><div class="hbt"><button class="hb ghost" id="hsBack">Назад</button><button class="hb" id="hsNext">Понятно, дальше</button></div><a class="hlink" id="hLater2">Позже</a></div>
 </div><div id="harrow"></div></div>
 <div id="turn"><svg viewBox="0 0 64 64" width="96" height="96"><g class="ph"><rect x="20" y="6" width="24" height="52" rx="5" fill="none" stroke="#ff9ad0" stroke-width="3"/><circle cx="32" cy="52" r="2" fill="#ff9ad0"/></g></svg><b>Поверните телефон</b><span>Игра идёт на весь экран в горизонтальном положении</span><small>Если экран не поворачивается, выключите блокировку ориентации в Пункте управления</small></div>
   <div id="stage"><div id="screen"><canvas id="cv"></canvas><div id="msg"></div></div><div id="ticker"><span>❤ Ловите сердечки кнопками по краям экрана &nbsp;&nbsp;•&nbsp;&nbsp; Золотое сердце добавляет жизнь &nbsp;&nbsp;•&nbsp;&nbsp; Пропущенные сердца разбиваются &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;•&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;❤ Ловите сердечки кнопками по краям экрана &nbsp;&nbsp;•&nbsp;&nbsp; Золотое сердце добавляет жизнь &nbsp;&nbsp;•&nbsp;&nbsp; Пропущенные сердца разбиваются &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;•&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></div></div>
@@ -139,7 +150,7 @@ canvas{display:block}
       <div class="lv">Сложность: <button class="sb" data-l="0">Легко</button><button class="sb" data-l="1">Норма</button><button class="sb" data-l="2">Трудно</button></div>
       <p class="note" id="warn" hidden>Не удалось сохранить фото на телефоне. Они будут работать, пока открыта игра.</p>
       <div id="slots"></div>
-      <div id="ver">Версия 1.44</div>
+      <div id="ver">Версия 1.45</div>
     </div>
   </div>
 </div>
@@ -989,22 +1000,32 @@ $('hoT').textContent='Откройте игру в '+BR;$('hOpenB').textContent=
 $('hoC').textContent='Поставить игру на экран телефона можно только из '+BR+'.';
 const SH='<svg viewBox="0 0 24 24" fill="none" stroke="#0a7aff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3M7 8l5-5 5 5"/><path d="M5 11v9h14v-9"/></svg>';
 const ADD='<svg viewBox="0 0 24 24" fill="none" stroke="#333" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M12 8v8M8 12h8"/></svg>';
-const DOTS='<svg viewBox="0 0 24 24" fill="#333"><circle cx="12" cy="5" r="2.2"/><circle cx="12" cy="12" r="2.2"/><circle cx="12" cy="19" r="2.2"/></svg>';
+const DOTS='<svg viewBox="0 0 24 24" fill="#333"><circle cx="12" cy="5" r="2.4"/><circle cx="12" cy="12" r="2.4"/><circle cx="12" cy="19" r="2.4"/></svg>';
 const PH='<svg viewBox="0 0 24 24" fill="none" stroke="#333" stroke-width="2" stroke-linecap="round"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M12 8v6M9 11h6"/></svg>';
-const steps=iOS?[[SH,'Нажмите <b>«Поделиться»</b> — квадрат со стрелкой внизу экрана','Не видно? Нажмите «⋯» → «Поделиться»'],[ADD,'Выберите <b>«На экран «Домой»»</b>','Если не видно — пролистайте меню вниз'],['Добавить','Нажмите <b>«Добавить»</b> справа вверху','Название «Принцесса Ева» оставьте как есть']]
- :[[DOTS,'Нажмите <b>⋮</b> — три точки справа вверху',''],[PH,'Выберите <b>«Добавить на главный экран»</b>','Может называться «Установить приложение»'],['Установить','Нажмите <b>«Установить»</b>','Значок появится через пару секунд']];
-$('hiSteps').innerHTML=steps.map((x,k)=>'<li><span class="num">'+(k+1)+'</span><span class="ic'+(x[0][0]==='<'?'':' tx')+'">'+x[0]+'</span><div>'+x[1]+(x[2]?'<span class="sm">'+x[2]+'</span>':'')+'</div></li>').join('');
+const IOS=[
+ {t:'Нажмите «Поделиться»',pic:'<div class="mk-ic">'+SH+'</div>',c:'Это квадрат со стрелкой вверх — внизу экрана Safari (стрелка показывает где). Если его не видно, нажмите «⋯» → «Поделиться».'},
+ {t:'Выберите «На экран «Домой»»',pic:'<div class="mk-menu"><div class="mk-row">Добавить в избранное <span>☆</span></div><div class="mk-row hi">На экран «Домой» '+ADD+'</div><div class="mk-row">Найти на странице <span>⌕</span></div></div>',c:'Откроется меню. Пролистайте его вниз пальцем и нажмите этот пункт.'},
+ {t:'Нажмите «Добавить»',pic:'<div class="mk-bar"><span class="cn">Отменить</span><b>Eva games</b><span class="add">Добавить</span></div>',c:'Кнопка справа вверху. Название «Eva games» оставьте как есть. Значок появится на экране.'}];
+const AND=[
+ {t:'Нажмите ⋮',pic:'<div class="mk-ic">'+DOTS+'</div>',c:'Три точки справа вверху в Chrome (стрелка показывает где).'},
+ {t:'Выберите «Добавить на главный экран»',pic:'<div class="mk-menu"><div class="mk-row">История <span>⟲</span></div><div class="mk-row hi">Добавить на главный экран '+PH+'</div><div class="mk-row">Настройки <span>⚙</span></div></div>',c:'Может называться «Установить приложение». Если не видно — пролистайте меню вниз.'},
+ {t:'Нажмите «Установить»',pic:'<div class="mk-bar"><b>Eva games</b><span class="add">Установить</span></div>',c:'Подождите пару секунд — значок появится на экране.'}];
+const ST=iOS?IOS:AND;let sn=0;
 const AR='<svg viewBox="0 0 24 24" fill="#ff9ad0" stroke="#fff" stroke-width="1.2"><path d="M12 22 4 12h5V2h6v10h5z"/></svg>';
-function view(v){['Open','Fail','Inst'].forEach(k=>$('hv'+k).classList.toggle('on',k.toLowerCase()===v));
-  const a=$('harrow');a.className='';a.innerHTML='';if(v==='inst'){a.innerHTML=AR;a.className='on '+(iOS?'dn':'up');if(!iOS)a.querySelector('svg').style.transform='rotate(180deg)'}}
-const close=()=>{$('how').classList.remove('on');$('harrow').className=''};
+function arrow(on){const a=$('harrow');a.className='';a.innerHTML='';if(on){a.innerHTML=AR;a.className='on '+(iOS?'dn':'up');if(!iOS)a.querySelector('svg').style.transform='rotate(180deg)'}}
+function step(){const x=ST[sn];$('hsN').textContent='Шаг '+(sn+1)+' из '+ST.length;$('hsT').textContent=x.t;$('hsPic').innerHTML=x.pic;$('hsC').textContent=x.c;
+  $('hsBack').style.display=sn?'':'none';$('hsNext').textContent=sn<ST.length-1?'Понятно, дальше':'Начать установку';arrow(sn===0)}
+function view(v){['Open','Fail','Inst'].forEach(k=>$('hv'+k).classList.toggle('on',k.toLowerCase()===v));if(v==='inst'){sn=0;step()}else arrow(false)}
+const close=()=>{$('how').classList.remove('on');arrow(false)};
 const GAME_URL='https://robdrh369-byte.github.io/Eva-games/',gameUrl=()=>/^https?:/.test(location.href)?location.href.split('#')[0]:GAME_URL;
 $('hOpenB').addEventListener('click',()=>{const u=gameUrl();setTimeout(()=>{if(document.visibilityState==='visible')view('fail')},2000);
   location.href=iOS?('x-safari-'+u):('intent://'+u.replace(/^https?:\/\//,'')+'#Intent;scheme=https;package=com.android.chrome;end')});
 $('hCopy').addEventListener('click',()=>{const u=gameUrl(),done=()=>{$('hCopy').textContent='Скопировано ✓'};
   try{navigator.clipboard.writeText(u).then(done,()=>{throw 0})}catch(_){const t=document.createElement('textarea');t.value=u;document.body.appendChild(t);t.select();try{document.execCommand('copy');done()}catch(e){}t.remove()}});
 $('hFailBack').addEventListener('click',()=>view('open'));
-$('hDone').addEventListener('click',close);$('hLater1').addEventListener('click',close);$('hLater2').addEventListener('click',close);
+$('hsBack').addEventListener('click',()=>{if(sn>0){sn--;step()}});
+$('hsNext').addEventListener('click',()=>{if(sn<ST.length-1){sn++;step()}else{$('how').classList.remove('on');arrow(true);setTimeout(()=>arrow(false),25000)}});
+$('hLater1').addEventListener('click',close);$('hLater2').addEventListener('click',close);
 view(needOpen?'open':'inst');$('how').classList.add('on');})();
 const relayout=()=>[50,150,300,600,1000,1600,2500].forEach(t=>setTimeout(layout,t));
 addEventListener('orientationchange',relayout);
