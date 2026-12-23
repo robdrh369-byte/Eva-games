@@ -113,7 +113,8 @@ canvas{display:block}
 #hint .ha svg{width:100%;height:100%;filter:drop-shadow(0 0 8px #ff5fa8)}
 #hint .hcap{background:#2a1445ee;border:2px solid #ff9ad0;border-radius:14px;padding:6px 12px;text-align:center;color:#fff;box-shadow:0 4px 18px #000a}
 #hint .hcap b{display:block;font-size:20px;animation:hblink 1s ease-in-out infinite}
-#hint .hcap span{display:block;font-size:13.5px;color:#ffd1e6;margin-top:2px;line-height:1.3}
+#hint .hico{display:inline-flex;vertical-align:middle;width:30px;height:30px;background:#fff;border-radius:8px;align-items:center;justify-content:center;margin-left:4px}#hint .hico svg{width:20px;height:20px}#hint .hico.sm{width:22px;height:22px;border-radius:6px}#hint .hico.sm svg{width:16px;height:16px}
+#hint .hcap #hcap2{display:block;font-size:13.5px;color:#ffd1e6;margin-top:2px;line-height:1.3}
 #hint.up .ha{animation:hbu 1s ease-in-out infinite}#hint.dn{flex-direction:column-reverse}#hint.dn .ha{animation:hbd 1s ease-in-out infinite}
 @keyframes hblink{50%{opacity:.45}}
 #harrow{position:fixed;width:54px;height:54px;display:none;pointer-events:none;z-index:121}
@@ -142,7 +143,7 @@ canvas{display:block}
  <div class="hv" id="hvOpen"><h2 id="hoT">Откройте игру в Safari</h2><p class="hp" id="hoC">Поставить игру на экран можно только из Safari.</p><div class="hbt"><button class="hb big" id="hOpenB">Открыть в Safari</button></div><a class="hlink" id="hLater1">Позже</a></div>
  <div class="hv" id="hvFail"><h2>Не открылось?</h2><ol class="hsteps"><li><span class="num">1</span><div>Скопируйте ссылку<div class="hbt"><button class="hb" id="hCopy">Скопировать ссылку</button></div></div></li><li><span class="num">2</span><div>Откройте <b class="hBr">Safari</b></div></li><li><span class="num">3</span><div>Нажмите на адресную строку вверху и вставьте ссылку</div></li></ol><div class="hbt"><button class="hb ghost" id="hFailBack">Назад</button></div></div>
  <div class="hv" id="hvInst"><div class="hn" id="hsN"></div><h2 id="hsT"></h2><div class="hpic2" id="hsPic"></div><p class="hp" id="hsC"></p><div class="hbt"><button class="hb ghost" id="hsBack">Назад</button><button class="hb" id="hsNext">Понятно, дальше</button></div><a class="hlink" id="hLater2">Позже</a></div>
-</div><div id="harrow"></div></div><div id="hint"><div class="ha"></div><div class="hcap"><b>Нажмите сюда</b><span id="hcap2"></span></div></div>
+</div><div id="harrow"></div></div><div id="hint"><div class="ha"></div><div class="hcap"><b><span id="hcap1">Нажмите сюда</span> <i class="hico" id="hico1"></i></b><span id="hcap2"></span></div></div>
 <div id="turn"><svg viewBox="0 0 64 64" width="96" height="96"><g class="ph"><rect x="20" y="6" width="24" height="52" rx="5" fill="none" stroke="#ff9ad0" stroke-width="3"/><circle cx="32" cy="52" r="2" fill="#ff9ad0"/></g></svg><b>Поверните телефон</b><span>Игра идёт на весь экран в горизонтальном положении</span><small>Если экран не поворачивается, выключите блокировку ориентации в Пункте управления</small></div>
   <div id="stage"><div id="screen"><canvas id="cv"></canvas><div id="msg"></div></div><div id="ticker"><span>❤ Ловите сердечки кнопками по краям экрана &nbsp;&nbsp;•&nbsp;&nbsp; Золотое сердце добавляет жизнь &nbsp;&nbsp;•&nbsp;&nbsp; Пропущенные сердца разбиваются &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;•&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;❤ Ловите сердечки кнопками по краям экрана &nbsp;&nbsp;•&nbsp;&nbsp; Золотое сердце добавляет жизнь &nbsp;&nbsp;•&nbsp;&nbsp; Пропущенные сердца разбиваются &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;•&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></div></div>
   <div class="side" id="right">
@@ -159,7 +160,7 @@ canvas{display:block}
       <div class="lv">Сложность: <button class="sb" data-l="0">Легко</button><button class="sb" data-l="1">Норма</button><button class="sb" data-l="2">Трудно</button></div>
       <p class="note" id="warn" hidden>Не удалось сохранить фото на телефоне. Они будут работать, пока открыта игра.</p>
       <div id="slots"></div>
-      <div id="ver">Версия 1.47</div>
+      <div id="ver">Версия 1.48</div>
     </div>
   </div>
 </div>
@@ -1036,18 +1037,19 @@ $('hsBack').addEventListener('click',()=>{if(sn>0){sn--;step()}});
 $('hsNext').addEventListener('click',()=>{if(sn<ST.length-1){sn++;step()}else{$('how').classList.remove('on');arrow(true);setTimeout(()=>arrow(false),25000)}});
 $('hLater1').addEventListener('click',close);$('hLater2').addEventListener('click',close);
 const AR2='<svg viewBox="0 0 24 24" fill="#ff9ad0" stroke="#fff" stroke-width="1.2"><path d="M12 22 4 12h5V2h6v10h5z"/></svg>';
-$('hcap2').textContent=iOS?'потом «На экран «Домой»» → «Добавить»':'потом «Добавить на главный экран» → «Установить»';
-function placeHint(){const h=$('hint');if(!h.classList.contains('on'))return;const land=innerWidth>innerHeight,W2=230;
-  const up=!iOS||land;h.classList.toggle('up',up);h.classList.toggle('dn',!up);
-  h.querySelector('.ha').innerHTML=AR2;h.querySelector('.ha svg').style.transform=up?'rotate(180deg)':'none';
-  let cx;if(!iOS)cx=innerWidth-30;else if(land)cx=innerWidth*.82;else cx=innerWidth*.28;
-  let L=Math.max(6,Math.min(innerWidth-W2-6,cx-W2/2));h.style.left=L+'px';
-  h.querySelector('.ha').style.marginLeft=h.querySelector('.ha').style.marginRight='';
-  const off=cx-(L+W2/2);h.querySelector('.ha').style.transform='translateX('+off+'px)';
-  if(up){h.style.top='2px';h.style.bottom=''}else{h.style.bottom='2px';h.style.top=''}}
-function showHint(){$('hint').classList.add('on');placeHint();
-  const hide=()=>{$('hint').classList.remove('on');removeEventListener('pointerdown',hide,true)};
-  setTimeout(()=>addEventListener('pointerdown',hide,true),400)}
+$('hico1').innerHTML=iOS?SH:DOTS;
+$('hcap2').innerHTML=iOS?'Затем найдите строку «На экран «Домой»» <i class="hico sm">'+ADD+'</i> и нажмите «Добавить»':'Затем «Добавить на главный экран» <i class="hico sm">'+PH+'</i> → «Установить»';
+let hintWant=false,hintArmed=false;
+function placeHint(){const h=$('hint');const land=innerWidth>innerHeight;
+  if(!hintWant||!land){h.classList.remove('on');return}
+  h.classList.add('on');h.classList.add('up');h.classList.remove('dn');
+  h.querySelector('.ha').innerHTML=AR2;h.querySelector('.ha svg').style.transform='rotate(180deg)';
+  const W2=250,cx=iOS?innerWidth*.82:innerWidth-30;
+  const L=Math.max(6,Math.min(innerWidth-W2-6,cx-W2/2));h.style.left=L+'px';h.style.width=W2+'px';
+  h.querySelector('.ha').style.transform='translateX('+(cx-(L+W2/2))+'px)';h.style.top='2px';h.style.bottom='';
+  if(!hintArmed){hintArmed=true;setTimeout(()=>addEventListener('pointerdown',hideHint,true),500)}}
+function hideHint(){hintWant=false;$('hint').classList.remove('on');removeEventListener('pointerdown',hideHint,true)}
+function showHint(){hintWant=true;placeHint()}
 addEventListener('resize',placeHint);addEventListener('orientationchange',()=>setTimeout(placeHint,300));
 if(needOpen){view('open');$('how').classList.add('on')}else showHint();})();
 const relayout=()=>[50,150,300,600,1000,1600,2500].forEach(t=>setTimeout(layout,t));
