@@ -80,6 +80,7 @@ canvas{display:block}
 #how{display:none;position:fixed;inset:0;z-index:120;align-items:center;justify-content:center;padding:10px;background:#1b0b32f5}
 #how.on{display:flex}
 #how .hbox{width:100%;max-width:560px;max-height:100%;overflow:auto;background:#2a1445;border:2px solid #ff9ad0;border-radius:22px;padding:16px 20px;box-shadow:0 10px 40px #000a;text-align:center}
+#how .hlang{display:flex;flex-wrap:wrap;justify-content:center;gap:5px;margin:-4px 0 12px}#how .hlang button{border:1px solid #ff9ad088;background:#3a1d5e;color:#ffd1e6;border-radius:16px;padding:6px 9px;font-size:13px;cursor:pointer}#how .hlang button.on{background:#e8478f;color:#fff;border-color:#e8478f}
 #how .hv{display:none}#how .hv.on{display:block}
 #how h2{font-size:24px;line-height:1.2;margin-bottom:10px}
 #how .hp{font-size:17px;line-height:1.35;margin-bottom:14px;color:#f3e6ff}
@@ -144,7 +145,7 @@ canvas{display:block}
     <button class="rb" data-p="0" aria-label="Влево вверх"><svg viewBox="0 0 24 24"><path d="M18 18L6 6M6 15V6h9"/></svg></button>
     <button class="rb" data-p="1" aria-label="Влево вниз"><svg viewBox="0 0 24 24"><path d="M18 6L6 18M6 9v9h9"/></svg></button>
   </div>
-  <div id="how"><div class="hbox">
+  <div id="how"><div class="hbox"><div class="hlang"><button data-lg="en">English</button><button data-lg="ka">ქართული</button><button data-lg="hy">Հայերեն</button><button data-lg="ru">Русский</button></div>
  <div class="hv" id="hvOpen"><h2 id="hoT">Откройте игру в Safari</h2><p class="hp" id="hoC">Поставить игру на экран можно только из Safari.</p><div class="hbt"><button class="hb big" id="hOpenB">Открыть в Safari</button></div><a class="hlink" id="hLater1" data-t="later">Позже</a></div>
  <div class="hv" id="hvFail"><h2 data-t="failT">Не открылось?</h2><ol class="hsteps"><li><span class="num">1</span><div><span data-t="copyS">Скопируйте ссылку</span><div class="hbt"><button class="hb" id="hCopy" data-t="copyB">Скопировать ссылку</button></div></div></li><li><span class="num">2</span><div><span data-t="openBr">Откройте</span> <b class="hBr">Safari</b></div></li><li><span class="num">3</span><div data-t="paste">Нажмите на адресную строку вверху и вставьте ссылку</div></li></ol><div class="hbt"><button class="hb ghost" id="hFailBack" data-t="back">Назад</button></div></div>
  <div class="hv" id="hvInst"><div class="hn" id="hsN"></div><h2 id="hsT"></h2><div class="hpic2" id="hsPic"></div><p class="hp" id="hsC"></p><div class="hbt"><button class="hb ghost" id="hsBack">Назад</button><button class="hb" id="hsNext">Понятно, дальше</button></div><a class="hlink" id="hLater2">Позже</a></div>
@@ -165,7 +166,7 @@ canvas{display:block}
       <div class="lv"><span data-t="diff">Сложность:</span> <button class="sb" data-l="0" data-t="easy">Легко</button><button class="sb" data-l="1" data-t="norm">Норма</button><button class="sb" data-l="2" data-t="hard">Трудно</button></div>
       <p class="note" id="warn" hidden>Не удалось сохранить фото на телефоне. Они будут работать, пока открыта игра.</p>
       <div id="slots"></div>
-      <div id="ver"><span data-t="ver">Версия</span> 1.50</div>
+      <div id="ver"><span data-t="ver">Версия</span> 1.51</div>
     </div>
   </div>
 </div>
@@ -1024,8 +1025,8 @@ const inSafari=iOS&&/Safari\//.test(ua)&&!other;
 const inChrome=and&&/Chrome\//.test(ua)&&!/; wv\)|SamsungBrowser|YaBrowser|OPR\/|EdgA|FBAN|FBAV|Instagram|Telegram|Line\//.test(ua);
 const BR=iOS?'Safari':'Chrome',needOpen=iOS?!inSafari:!inChrome;
 document.querySelectorAll('.hBr').forEach(e=>e.textContent=BR);
-$('hoT').textContent=T('openT').replace('{B}',BR);$('hOpenB').textContent=T('openB').replace('{B}',BR);
-$('hoC').textContent=T('openC').replace('{B}',BR);
+
+
 const SH='<svg viewBox="0 0 24 24" fill="none" stroke="#0a7aff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3M7 8l5-5 5 5"/><path d="M5 11v9h14v-9"/></svg>';
 const ADD='<svg viewBox="0 0 24 24" fill="none" stroke="#333" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M12 8v8M8 12h8"/></svg>';
 const DOTS='<svg viewBox="0 0 24 24" fill="#333"><circle cx="12" cy="5" r="2.4"/><circle cx="12" cy="12" r="2.4"/><circle cx="12" cy="19" r="2.4"/></svg>';
@@ -1056,7 +1057,7 @@ $('hsNext').addEventListener('click',()=>{if(sn<ST.length-1){sn++;step()}else{$(
 $('hLater1').addEventListener('click',close);$('hLater2').addEventListener('click',close);
 const AR2='<svg viewBox="0 0 24 24" fill="#ff9ad0" stroke="#fff" stroke-width="1.2"><path d="M12 22 4 12h5V2h6v10h5z"/></svg>';
 $('hico1').innerHTML=iOS?SH:DOTS;
-$('hcap2').innerHTML=iOS?T('hintI').replace('{I}','<i class="hico sm">'+ADD+'</i>'):T('hintA').replace('{I}','<i class="hico sm">'+PH+'</i>');
+window.refreshInstall=()=>{$('hoT').textContent=T('openT').replace('{B}',BR);$('hOpenB').textContent=T('openB').replace('{B}',BR);$('hoC').textContent=T('openC').replace('{B}',BR);$('hcap2').innerHTML=iOS?T('hintI').replace('{I}','<i class="hico sm">'+ADD+'</i>'):T('hintA').replace('{I}','<i class="hico sm">'+PH+'</i>');};refreshInstall();
 let hintWant=false,hintArmed=false;
 function placeHint(){const h=$('hint');const land=innerWidth>innerHeight;
   if(!hintWant||!land){h.classList.remove('on');return}
@@ -1072,7 +1073,7 @@ addEventListener('resize',placeHint);addEventListener('orientationchange',()=>se
 if(needOpen){view('open');$('how').classList.add('on')}else showHint();}
 function setLang(lg){LANG=lg;store.set('lang',lg);TTL_DEF=T('title');ttlText=TTL_DEF;applyLang();renderTitle();ui();
   if(!$('set').hidden){buildSlots();rateUI();levelUI()}
-  const lp=$('lpick');if(lp.classList.contains('on')){lp.classList.remove('on');startInstall()}}
+  const lp=$('lpick');if(lp.classList.contains('on')){lp.classList.remove('on');startInstall()}else if(typeof refreshInstall==='function')refreshInstall()}
 document.querySelectorAll('[data-lg]').forEach(b=>b.addEventListener('click',()=>setLang(b.dataset.lg)));
 applyLang();if(!LANG)$('lpick').classList.add('on');else startInstall();
 const relayout=()=>[50,150,300,600,1000,1600,2500].forEach(t=>setTimeout(layout,t));
