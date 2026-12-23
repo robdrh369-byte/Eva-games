@@ -107,6 +107,11 @@ canvas{display:block}
 .mk-bar{display:flex;justify-content:space-between;align-items:center;gap:6px;width:min(330px,94%);background:#f2f2f7;border-radius:14px;padding:12px 12px;color:#111;font-size:15px;white-space:nowrap}
 .mk-bar b{font-size:14px;white-space:nowrap}.mk-bar .add{color:#0a7aff;font-weight:700;font-size:18px;padding:4px 10px;border-radius:10px;box-shadow:0 0 0 3px #e8478f}
 .mk-bar .cn{color:#0a7aff}
+#lpick{position:fixed;inset:0;z-index:200;display:none;align-items:center;justify-content:center;background:linear-gradient(#35409b,#2a1445);padding:16px}
+#lpick.on{display:flex}
+#lpick .lbox{display:flex;flex-direction:column;gap:12px;width:min(340px,92%);text-align:center}
+#lpick .lt{color:#ffd1e6;font-size:18px;font-weight:700;margin-bottom:6px}
+#lpick .lb{min-height:58px;border:0;border-radius:29px;background:#e8478f;color:#fff;font-size:22px;font-weight:700;box-shadow:0 0 0 3px #ff9ad055;cursor:pointer}
 #hint{position:fixed;z-index:130;display:none;pointer-events:none;flex-direction:column;align-items:center;gap:4px;width:230px}
 #hint.on{display:flex}
 #hint .ha{width:64px;height:64px}
@@ -135,17 +140,17 @@ canvas{display:block}
 <body>
 <div id="app">
   <div class="side" id="left">
-    <div class="top"><div class="info">Поймано<span id="score">0</span>Лучший: <span id="best">0</span></div></div>
+    <div class="top"><div class="info"><span data-t="caught">Поймано</span><span id="score">0</span><span data-t="best">Лучший:</span> <span id="best">0</span></div></div>
     <button class="rb" data-p="0" aria-label="Влево вверх"><svg viewBox="0 0 24 24"><path d="M18 18L6 6M6 15V6h9"/></svg></button>
     <button class="rb" data-p="1" aria-label="Влево вниз"><svg viewBox="0 0 24 24"><path d="M18 6L6 18M6 9v9h9"/></svg></button>
   </div>
   <div id="how"><div class="hbox">
- <div class="hv" id="hvOpen"><h2 id="hoT">Откройте игру в Safari</h2><p class="hp" id="hoC">Поставить игру на экран можно только из Safari.</p><div class="hbt"><button class="hb big" id="hOpenB">Открыть в Safari</button></div><a class="hlink" id="hLater1">Позже</a></div>
- <div class="hv" id="hvFail"><h2>Не открылось?</h2><ol class="hsteps"><li><span class="num">1</span><div>Скопируйте ссылку<div class="hbt"><button class="hb" id="hCopy">Скопировать ссылку</button></div></div></li><li><span class="num">2</span><div>Откройте <b class="hBr">Safari</b></div></li><li><span class="num">3</span><div>Нажмите на адресную строку вверху и вставьте ссылку</div></li></ol><div class="hbt"><button class="hb ghost" id="hFailBack">Назад</button></div></div>
+ <div class="hv" id="hvOpen"><h2 id="hoT">Откройте игру в Safari</h2><p class="hp" id="hoC">Поставить игру на экран можно только из Safari.</p><div class="hbt"><button class="hb big" id="hOpenB">Открыть в Safari</button></div><a class="hlink" id="hLater1" data-t="later">Позже</a></div>
+ <div class="hv" id="hvFail"><h2 data-t="failT">Не открылось?</h2><ol class="hsteps"><li><span class="num">1</span><div><span data-t="copyS">Скопируйте ссылку</span><div class="hbt"><button class="hb" id="hCopy" data-t="copyB">Скопировать ссылку</button></div></div></li><li><span class="num">2</span><div><span data-t="openBr">Откройте</span> <b class="hBr">Safari</b></div></li><li><span class="num">3</span><div data-t="paste">Нажмите на адресную строку вверху и вставьте ссылку</div></li></ol><div class="hbt"><button class="hb ghost" id="hFailBack" data-t="back">Назад</button></div></div>
  <div class="hv" id="hvInst"><div class="hn" id="hsN"></div><h2 id="hsT"></h2><div class="hpic2" id="hsPic"></div><p class="hp" id="hsC"></p><div class="hbt"><button class="hb ghost" id="hsBack">Назад</button><button class="hb" id="hsNext">Понятно, дальше</button></div><a class="hlink" id="hLater2">Позже</a></div>
-</div><div id="harrow"></div></div><div id="hint"><div class="ha"></div><div class="hcap"><b><span id="hcap1">Нажмите сюда</span> <i class="hico" id="hico1"></i></b><span id="hcap2"></span></div></div>
-<div id="turn"><svg viewBox="0 0 64 64" width="96" height="96"><g class="ph"><rect x="20" y="6" width="24" height="52" rx="5" fill="none" stroke="#ff9ad0" stroke-width="3"/><circle cx="32" cy="52" r="2" fill="#ff9ad0"/></g></svg><b>Поверните телефон</b><span>Игра идёт на весь экран в горизонтальном положении</span><small>Если экран не поворачивается, выключите блокировку ориентации в Пункте управления</small></div>
-  <div id="stage"><div id="screen"><canvas id="cv"></canvas><div id="msg"></div></div><div id="ticker"><span>❤ Ловите сердечки кнопками по краям экрана &nbsp;&nbsp;•&nbsp;&nbsp; Золотое сердце добавляет жизнь &nbsp;&nbsp;•&nbsp;&nbsp; Пропущенные сердца разбиваются &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;•&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;❤ Ловите сердечки кнопками по краям экрана &nbsp;&nbsp;•&nbsp;&nbsp; Золотое сердце добавляет жизнь &nbsp;&nbsp;•&nbsp;&nbsp; Пропущенные сердца разбиваются &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;•&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></div></div>
+</div><div id="harrow"></div></div><div id="lpick"><div class="lbox"><div class="lt">Language · Язык · ენა · Լեզու</div><button class="lb" data-lg="en">English</button><button class="lb" data-lg="ka">ქართული</button><button class="lb" data-lg="hy">Հայերեն</button><button class="lb" data-lg="ru">Русский</button></div></div><div id="hint"><div class="ha"></div><div class="hcap"><b><span id="hcap1" data-t="tapHere">Нажмите сюда</span> <i class="hico" id="hico1"></i></b><span id="hcap2"></span></div></div>
+<div id="turn"><svg viewBox="0 0 64 64" width="96" height="96"><g class="ph"><rect x="20" y="6" width="24" height="52" rx="5" fill="none" stroke="#ff9ad0" stroke-width="3"/><circle cx="32" cy="52" r="2" fill="#ff9ad0"/></g></svg><b data-t="turnT">Поверните телефон</b><span data-t="turnC">Игра идёт на весь экран в горизонтальном положении</span><small data-t="turnS">Если экран не поворачивается, выключите блокировку ориентации в Пункте управления</small></div>
+  <div id="stage"><div id="screen"><canvas id="cv"></canvas><div id="msg"></div></div><div id="ticker"><span id="tickT"></span></div></div>
   <div class="side" id="right">
     <div class="top"><div id="lives" aria-label="Жизни">♥♥♥</div><div id="ctrl"><button class="sb" id="bStart" aria-label="Старт"><svg viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"/></svg>Старт</button><button class="sb" id="bSound" aria-label="Звук"></button><button class="sb" id="bSet" aria-label="Настройки"><svg viewBox="0 0 24 24"><path fill-rule="evenodd" d="M10 2h4l.6 2.8 1.7.7 2.4-1.6 2.8 2.8-1.6 2.4.7 1.7 2.8.6v4l-2.8.6-.7 1.7 1.6 2.4-2.8 2.8-2.4-1.6-1.7.7L14 22h-4l-.6-2.8-1.7-.7-2.4 1.6-2.8-2.8 1.6-2.4-.7-1.7L.6 14v-4l2.8-.6.7-1.7-1.6-2.4 2.8-2.8 2.4 1.6 1.7-.7zM12 8.5a3.5 3.5 0 100 7 3.5 3.5 0 000-7z"/></svg></button></div></div>
     <button class="rb" data-p="2" aria-label="Вправо вверх"><svg viewBox="0 0 24 24"><path d="M6 18L18 6M9 6h9v9"/></svg></button>
@@ -153,14 +158,14 @@ canvas{display:block}
   </div>
   <div id="zoom" hidden><img id="zimg" alt="Персонаж крупно"></div>
   <div id="set" hidden>
-    <div id="shead"><h2>Настройки</h2><button class="sb on" id="bClose">Готово</button></div>
+    <div id="shead"><h2 data-t="settings">Настройки</h2><button class="sb on" id="bClose" data-t="done">Готово</button></div>
     <div id="sbody">
       <div id="rate"></div>
-      <div class="trow">Надпись на небе: <input id="ttl" maxlength="28" placeholder="Принцесса Ева"></div>
-      <div class="lv">Сложность: <button class="sb" data-l="0">Легко</button><button class="sb" data-l="1">Норма</button><button class="sb" data-l="2">Трудно</button></div>
+      <div class="lv"><span data-t="lang">Язык:</span> <button class="sb" data-lg="en">English</button><button class="sb" data-lg="ka">ქართული</button><button class="sb" data-lg="hy">Հայերեն</button><button class="sb" data-lg="ru">Русский</button></div>
+      <div class="lv"><span data-t="diff">Сложность:</span> <button class="sb" data-l="0" data-t="easy">Легко</button><button class="sb" data-l="1" data-t="norm">Норма</button><button class="sb" data-l="2" data-t="hard">Трудно</button></div>
       <p class="note" id="warn" hidden>Не удалось сохранить фото на телефоне. Они будут работать, пока открыта игра.</p>
       <div id="slots"></div>
-      <div id="ver">Версия 1.48</div>
+      <div id="ver"><span data-t="ver">Версия</span> 1.50</div>
     </div>
   </div>
 </div>
@@ -169,6 +174,19 @@ canvas{display:block}
 var d=Object.getOwnPropertyDescriptor(HTMLImageElement.prototype,'src');
 Object.defineProperty(HTMLImageElement.prototype,'src',{get:d.get,set:function(v){d.set.call(this,m(v))},configurable:true});
 var sa=Element.prototype.setAttribute;Element.prototype.setAttribute=function(n,v){return sa.call(this,n,(n==='src')?m(v):v)};})();</script><script>
+const I18N={
+en:{caught:'Caught',best:'Best:',start:'Start',pause:'Pause',newChars:'New characters!',newBest:'New best score: ',over:'Game over: caught ',bestRes:'Best score: ',streak:'Streak ',turnT:'Turn your phone',turnC:'The game plays full screen in landscape',turnS:"If the screen doesn't rotate, turn off rotation lock in Control Center",tick:'❤ Catch the hearts with the buttons on the sides • A golden heart gives an extra life • Missed hearts break',settings:'Settings',done:'Done',lang:'Language:',sky:'Sky title:',diff:'Difficulty:',easy:'Easy',norm:'Normal',hard:'Hard',reset:'Reset',heroine:'Heroine',dress:'Dress:',hair:'Hair:',ver:'Version',title:'Princess Eva',openT:'Open the game in {B}',openC:'You can add the game to your home screen only from {B}.',openB:'Open in {B}',later:'Later',failT:"Didn't open?",copyS:'Copy the link',copyB:'Copy link',copied:'Copied ✓',openBr:'Open',paste:'Tap the address bar at the top and paste the link',back:'Back',tapHere:'Tap here',hintI:'Then find “Add to Home Screen” {I} and tap “Add”',hintA:'Then “Add to Home screen” {I} → “Install”'},
+ka:{caught:'დაჭერილი',best:'რეკორდი:',start:'დაწყება',pause:'პაუზა',newChars:'ახალი პერსონაჟები!',newBest:'ახალი რეკორდი: ',over:'თამაში დასრულდა: დაჭერილია ',bestRes:'საუკეთესო შედეგი: ',streak:'სერია ',turnT:'შეაბრუნეთ ტელეფონი',turnC:'თამაში მთელ ეკრანზე, ჰორიზონტალურ მდგომარეობაშია',turnS:'თუ ეკრანი არ ბრუნდება, მართვის ცენტრში გამორთეთ ორიენტაციის ჩაკეტვა',tick:'❤ დაიჭირეთ გულები ეკრანის კიდეებზე არსებული ღილაკებით • ოქროს გული დამატებით სიცოცხლეს გაძლევთ • გამოტოვებული გულები იმსხვრევა',settings:'პარამეტრები',done:'მზადაა',lang:'ენა:',sky:'წარწერა ცაზე:',diff:'სირთულე:',easy:'მარტივი',norm:'საშუალო',hard:'რთული',reset:'განულება',heroine:'გმირი',dress:'კაბა:',hair:'თმა:',ver:'ვერსია',title:'პრინცესა ევა',openT:'გახსენით თამაში {B}-ში',openC:'მთავარ ეკრანზე თამაშის დამატება მხოლოდ {B}-დან შეიძლება.',openB:'გახსნა {B}-ში',later:'მოგვიანებით',failT:'არ გაიხსნა?',copyS:'დააკოპირეთ ბმული',copyB:'ბმულის კოპირება',copied:'დაკოპირდა ✓',openBr:'გახსენით',paste:'შეეხეთ მისამართის ზოლს ზემოთ და ჩასვით ბმული',back:'უკან',tapHere:'შეეხეთ აქ',hintI:'შემდეგ იპოვეთ «Add to Home Screen» / «На экран «Домой»» {I} და შეეხეთ «Add» / «Добавить»',hintA:'შემდეგ «Add to Home screen» {I} → «Install»'},
+hy:{caught:'Բռնված',best:'Ռեկորդ՝',start:'Սկսել',pause:'Դադար',newChars:'Նոր կերպարներ։',newBest:'Նոր ռեկորդ՝ ',over:'Խաղն ավարտվեց․ բռնված է ',bestRes:'Լավագույն արդյունք՝ ',streak:'Շարք ',turnT:'Շրջեք հեռախոսը',turnC:'Խաղը ամբողջ էկրանով է՝ հորիզոնական դիրքում',turnS:'Եթե էկրանը չի պտտվում, Կառավարման կենտրոնում անջատեք կողմնորոշման կողպումը',tick:'❤ Բռնեք սրտիկները էկրանի եզրերի կոճակներով • Ոսկե սիրտը լրացուցիչ կյանք է տալիս • Բաց թողած սրտերը կոտրվում են',settings:'Կարգավորումներ',done:'Պատրաստ է',lang:'Լեզու՝',sky:'Գրություն երկնքում՝',diff:'Բարդություն՝',easy:'Հեշտ',norm:'Միջին',hard:'Դժվար',reset:'Զրոյացնել',heroine:'Հերոսուհի',dress:'Զգեստ՝',hair:'Մազեր՝',ver:'Տարբերակ',title:'Արքայադուստր Եվա',openT:'Բացեք խաղը {B}-ում',openC:'Խաղը գլխավոր էկրանին կարելի է ավելացնել միայն {B}-ից։',openB:'Բացել {B}-ում',later:'Ավելի ուշ',failT:'Չբացվե՞ց',copyS:'Պատճենեք հղումը',copyB:'Պատճենել հղումը',copied:'Պատճենված է ✓',openBr:'Բացեք',paste:'Հպեք վերևի հասցեի տողին և տեղադրեք հղումը',back:'Հետ',tapHere:'Հպեք այստեղ',hintI:'Այնուհետև գտեք «Add to Home Screen» / «На экран «Домой»» {I} և հպեք «Add» / «Добавить»',hintA:'Այնուհետև «Add to Home screen» {I} → «Install»'},
+ru:{caught:'Поймано',best:'Лучший:',start:'Старт',pause:'Пауза',newChars:'Новые персонажи!',newBest:'Новый лучший результат: ',over:'Игра окончена: поймано ',bestRes:'Лучший результат: ',streak:'Серия ',turnT:'Поверните телефон',turnC:'Игра идёт на весь экран в горизонтальном положении',turnS:'Если экран не поворачивается, выключите блокировку ориентации в Пункте управления',tick:'❤ Ловите сердечки кнопками по краям экрана • Золотое сердце добавляет жизнь • Пропущенные сердца разбиваются',settings:'Настройки',done:'Готово',lang:'Язык:',sky:'Надпись на небе:',diff:'Сложность:',easy:'Легко',norm:'Норма',hard:'Трудно',reset:'Сбросить',heroine:'Героиня',dress:'Платье:',hair:'Волосы:',ver:'Версия',title:'Принцесса Ева',openT:'Откройте игру в {B}',openC:'Поставить игру на экран телефона можно только из {B}.',openB:'Открыть в {B}',later:'Позже',failT:'Не открылось?',copyS:'Скопируйте ссылку',copyB:'Скопировать ссылку',copied:'Скопировано ✓',openBr:'Откройте',paste:'Нажмите на адресную строку вверху и вставьте ссылку',back:'Назад',tapHere:'Нажмите сюда',hintI:'Затем найдите строку «На экран «Домой»» {I} и нажмите «Добавить»',hintA:'Затем «Добавить на главный экран» {I} → «Установить»'}};
+let LANG=(()=>{try{return JSON.parse(localStorage.getItem('love_lang'))}catch(e){return null}})();
+const T=k=>{const d=I18N[LANG||'ru']||I18N.ru;return d[k]!=null?d[k]:(I18N.ru[k]||k)};
+const TITLES=Object.values(I18N).map(d=>d.title).concat(['Поцелуи для Евы']);
+function applyLang(){document.documentElement.lang=LANG||'ru';
+  document.querySelectorAll('[data-t]').forEach(e=>e.textContent=T(e.dataset.t));
+  const tk=document.getElementById('tickT');if(tk){const x=T('tick')+'\u2003\u2003•\u2003\u2003';tk.textContent=x+x}
+  document.querySelectorAll('[data-lg]').forEach(b=>b.classList.toggle('on',b.dataset.lg===LANG));
+  if(typeof langHook==='function')langHook()}
 const $=id=>document.getElementById(id);
 const W=1973,H=1008,SKY=420,TMIN=120,BMAX=125,TLO=36,BLO=100,BGH=1568;
 let TOP=TMIN,BOT=BMAX;
@@ -259,7 +277,7 @@ function rotateChars(){
   while(pick.length<4)pick.push(null);
   balc=mix(pick);
   for(let b=0;b<4;b++)pulse[b]=1;
-  fx.push({x:W/2,y:330,t:-.1,txt:'Новые персонажи!',big:true});
+  fx.push({x:W/2,y:330,t:-.1,txt:T('newChars'),big:true});
   [784,988,1175,1568].forEach((f,j)=>tone(f,.2,'sine',.12,j*.08));
 }
 
@@ -287,11 +305,11 @@ function music(dt){musicT-=dt;if(musicT<=0){musicT=.34;const i=note++%MEL.length
 function ui(){
   $('score').textContent=score;$('best').textContent=Math.max(best,score);
   $('lives').innerHTML=Array.from({length:Math.max(3,lives)},(_,i)=>i).map(i=>i<lives?'<span>♥</span>':'<span class="off">♡</span>').join('');
-  {const pl=state==='play';$('bStart').innerHTML=pl?'<svg viewBox="0 0 24 24"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>Пауза':'<svg viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"/></svg>Старт';$('bStart').setAttribute('aria-label',pl?'Пауза':'Старт');$('bStart').classList.toggle('on',state==='pause')}
+  {const pl=state==='play';$('bStart').innerHTML=pl?'<svg viewBox="0 0 24 24"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>'+T('pause'):'<svg viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"/></svg>'+T('start');$('bStart').setAttribute('aria-label',pl?T('pause'):T('start'));$('bStart').classList.toggle('on',state==='pause')}
   const m=$('msg');m.hidden=(state==='play'||state==='idle')&&!hint;
   if(hint){m.innerHTML=hint;return}
-  if(state==='pause')m.innerHTML='<b>Пауза</b>';
-  if(state==='over')m.innerHTML='<b>'+(newBest?'Новый лучший результат: '+score+'!':'Игра окончена: поймано '+score)+'</b>Лучший результат: '+best;
+  if(state==='pause')m.innerHTML='<b>'+T('pause')+'</b>';
+  if(state==='over')m.innerHTML='<b>'+(newBest?T('newBest')+score+'!':T('over')+score)+'</b>'+T('bestRes')+best;
 }
 function start(){closeZoom(true);audio();if(state==='pause'){state='play';ui();return}if(state==='play')return;assign();state='play';score=0;lives=3;hearts=[];fx=[];crumbs=[];peckers=[];guestN=0;clock=0;nextSpawn=.4;lastArrive=0;thrown=0;streak=0;guest=null;nextGuest=7+Math.random()*6;parrot=null;nextParrot=parrotGap();musicT=0;note=0;ui()}
 function pause(){if(state==='play')state='pause';else if(state==='pause'){audio();state='play'}ui()}
@@ -395,7 +413,7 @@ function update(dt){
       else if(h.life){sfx.life();if(lives<MAXL){lives++;fx.push({x:c.x,y:c.y-90,t:0,txt:'+♥'})}else fx.push({x:c.x,y:c.y-90,t:0,txt:'+1'})}
       else{
         streak++;sfx.catch();
-        if(streak%10===0){fx.push({x:c.x,y:c.y-150,t:-.15,txt:'Серия '+streak+'!',big:true});[1047,1319,1568].forEach((f,j)=>tone(f,.2,'triangle',.14,j*.07))}
+        if(streak%10===0){fx.push({x:c.x,y:c.y-150,t:-.15,txt:T('streak')+streak+'!',big:true});[1047,1319,1568].forEach((f,j)=>tone(f,.2,'triangle',.14,j*.07))}
         else fx.push({x:c.x,y:c.y-90,t:0,txt:'+1'});
       }
       try{navigator.vibrate&&navigator.vibrate(20)}catch(e){}
@@ -999,15 +1017,15 @@ function placeBtns(vw){
 }
 addEventListener('resize',layout);
 const _std=!!(navigator.standalone||matchMedia('(display-mode: standalone)').matches||matchMedia('(display-mode: fullscreen)').matches);
-(function(){const ua=navigator.userAgent,iOS=/iPhone|iPad|iPod/.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1),and=/Android/.test(ua);
+function startInstall(){const ua=navigator.userAgent,iOS=/iPhone|iPad|iPod/.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1),and=/Android/.test(ua);
 if(_std||(!iOS&&!and))return;
 const other=/CriOS|FxiOS|EdgiOS|OPiOS|OPT\/|YaBrowser|YaApp|YaSearch|GSA\/|DuckDuckGo|FBAN|FBAV|Instagram|Telegram|Line\/|WhatsApp|MicroMessenger|VKClient|Viber/.test(ua);
 const inSafari=iOS&&/Safari\//.test(ua)&&!other;
 const inChrome=and&&/Chrome\//.test(ua)&&!/; wv\)|SamsungBrowser|YaBrowser|OPR\/|EdgA|FBAN|FBAV|Instagram|Telegram|Line\//.test(ua);
 const BR=iOS?'Safari':'Chrome',needOpen=iOS?!inSafari:!inChrome;
 document.querySelectorAll('.hBr').forEach(e=>e.textContent=BR);
-$('hoT').textContent='Откройте игру в '+BR;$('hOpenB').textContent='Открыть в '+BR;
-$('hoC').textContent='Поставить игру на экран телефона можно только из '+BR+'.';
+$('hoT').textContent=T('openT').replace('{B}',BR);$('hOpenB').textContent=T('openB').replace('{B}',BR);
+$('hoC').textContent=T('openC').replace('{B}',BR);
 const SH='<svg viewBox="0 0 24 24" fill="none" stroke="#0a7aff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3M7 8l5-5 5 5"/><path d="M5 11v9h14v-9"/></svg>';
 const ADD='<svg viewBox="0 0 24 24" fill="none" stroke="#333" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M12 8v8M8 12h8"/></svg>';
 const DOTS='<svg viewBox="0 0 24 24" fill="#333"><circle cx="12" cy="5" r="2.4"/><circle cx="12" cy="12" r="2.4"/><circle cx="12" cy="19" r="2.4"/></svg>';
@@ -1030,7 +1048,7 @@ const close=()=>{$('how').classList.remove('on');arrow(false)};
 const GAME_URL='https://robdrh369-byte.github.io/Eva-games/',gameUrl=()=>/^https?:/.test(location.href)?location.href.split('#')[0]:GAME_URL;
 $('hOpenB').addEventListener('click',()=>{const u=gameUrl();setTimeout(()=>{if(document.visibilityState==='visible')view('fail')},2000);
   location.href=iOS?('x-safari-'+u):('intent://'+u.replace(/^https?:\/\//,'')+'#Intent;scheme=https;package=com.android.chrome;end')});
-$('hCopy').addEventListener('click',()=>{const u=gameUrl(),done=()=>{$('hCopy').textContent='Скопировано ✓'};
+$('hCopy').addEventListener('click',()=>{const u=gameUrl(),done=()=>{$('hCopy').textContent=T('copied')};
   try{navigator.clipboard.writeText(u).then(done,()=>{throw 0})}catch(_){const t=document.createElement('textarea');t.value=u;document.body.appendChild(t);t.select();try{document.execCommand('copy');done()}catch(e){}t.remove()}});
 $('hFailBack').addEventListener('click',()=>view('open'));
 $('hsBack').addEventListener('click',()=>{if(sn>0){sn--;step()}});
@@ -1038,7 +1056,7 @@ $('hsNext').addEventListener('click',()=>{if(sn<ST.length-1){sn++;step()}else{$(
 $('hLater1').addEventListener('click',close);$('hLater2').addEventListener('click',close);
 const AR2='<svg viewBox="0 0 24 24" fill="#ff9ad0" stroke="#fff" stroke-width="1.2"><path d="M12 22 4 12h5V2h6v10h5z"/></svg>';
 $('hico1').innerHTML=iOS?SH:DOTS;
-$('hcap2').innerHTML=iOS?'Затем найдите строку «На экран «Домой»» <i class="hico sm">'+ADD+'</i> и нажмите «Добавить»':'Затем «Добавить на главный экран» <i class="hico sm">'+PH+'</i> → «Установить»';
+$('hcap2').innerHTML=iOS?T('hintI').replace('{I}','<i class="hico sm">'+ADD+'</i>'):T('hintA').replace('{I}','<i class="hico sm">'+PH+'</i>');
 let hintWant=false,hintArmed=false;
 function placeHint(){const h=$('hint');const land=innerWidth>innerHeight;
   if(!hintWant||!land){h.classList.remove('on');return}
@@ -1051,7 +1069,12 @@ function placeHint(){const h=$('hint');const land=innerWidth>innerHeight;
 function hideHint(){hintWant=false;$('hint').classList.remove('on');removeEventListener('pointerdown',hideHint,true)}
 function showHint(){hintWant=true;placeHint()}
 addEventListener('resize',placeHint);addEventListener('orientationchange',()=>setTimeout(placeHint,300));
-if(needOpen){view('open');$('how').classList.add('on')}else showHint();})();
+if(needOpen){view('open');$('how').classList.add('on')}else showHint();}
+function setLang(lg){LANG=lg;store.set('lang',lg);TTL_DEF=T('title');ttlText=TTL_DEF;applyLang();renderTitle();ui();
+  if(!$('set').hidden){buildSlots();rateUI();levelUI()}
+  const lp=$('lpick');if(lp.classList.contains('on')){lp.classList.remove('on');startInstall()}}
+document.querySelectorAll('[data-lg]').forEach(b=>b.addEventListener('click',()=>setLang(b.dataset.lg)));
+applyLang();if(!LANG)$('lpick').classList.add('on');else startInstall();
 const relayout=()=>[50,150,300,600,1000,1600,2500].forEach(t=>setTimeout(layout,t));
 addEventListener('orientationchange',relayout);
 if(screen.orientation&&screen.orientation.addEventListener)screen.orientation.addEventListener('change',relayout);
@@ -1124,7 +1147,7 @@ $('bSound').onclick=()=>{sound=!sound;store.set('sound',sound);audio();if(master
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&state==='play')pause()});
 document.addEventListener('contextmenu',e=>e.preventDefault());
 
-const TTL_DEF='Принцесса Ева';let ttlText=store.get('title',TTL_DEF)||TTL_DEF;if(ttlText==='Поцелуи для Евы')ttlText=TTL_DEF;let ttlCv=null;
+let TTL_DEF=T('title');let ttlText=TTL_DEF;let ttlCv=null;
 const HC={x:983,y:614};let heartCv=null;
 function renderHeart(){const c=document.createElement('canvas');c.width=c.height=220;const g=c.getContext('2d');
   const p=()=>{g.beginPath();g.moveTo(110,168);g.bezierCurveTo(52,128,40,92,58,70);g.bezierCurveTo(76,48,104,56,110,80);g.bezierCurveTo(116,56,144,48,162,70);g.bezierCurveTo(180,92,168,128,110,168);g.closePath()};
@@ -1132,22 +1155,19 @@ function renderHeart(){const c=document.createElement('canvas');c.width=c.height
   g.shadowColor='rgba(255,150,200,.95)';g.shadowBlur=18;p();g.stroke();g.shadowBlur=6;p();g.stroke();g.shadowBlur=0;p();g.stroke();heartCv=c}
 renderHeart();/* центр нарисованного сердечка на фоне */
 function renderTitle(){const t=(ttlText||'').trim()||TTL_DEF;document.title=t;
-  const c=document.createElement('canvas'),g=c.getContext('2d');const fnt=s=>"400 "+s+"px TitleF, Georgia, 'Times New Roman', serif";
-  const glow=(fn)=>{g.fillStyle='#fff6fb';g.shadowColor='rgba(255,150,200,.95)';g.shadowBlur=16;fn();g.shadowBlur=4;fn();g.shadowBlur=0;fn()};
-  const chars=[...t];
-  if(chars.length<=13){/* до 13 символов — ровная строка */
-    let fs=84;g.font=fnt(fs);let w=g.measureText(t).width;if(w>760){fs=Math.floor(fs*760/w);g.font=fnt(fs);w=g.measureText(t).width}
-    c.width=Math.ceil(w+80);c.height=Math.ceil(fs*1.8);g.font=fnt(fs);g.textAlign='center';g.textBaseline='middle';
-    glow(()=>g.fillText(t,c.width/2,c.height/2));ttlCv=c;ttlCv.cx=HC.x;ttlCv.cy=488;return}
-  /* 14 и больше — плавная дуга: чуть-чуть у 14, полукруг к 28; шрифт плавно меньше */
-  const f=Math.max(0,Math.min(1,(chars.length-13)/(28-13))),want=.3+(Math.PI-.3)*Math.pow(f,1.15);
-  let fs=Math.round(74-(74-42)*f);g.font=fnt(fs);let ws=chars.map(ch=>g.measureText(ch).width),tot=ws.reduce((a,b)=>a+b,0);
-  let R=tot/want;if(R<185){R=185;if(tot/R>Math.PI){fs=Math.max(28,Math.floor(fs*Math.PI*R/tot));g.font=fnt(fs);ws=chars.map(ch=>g.measureText(ch).width);tot=ws.reduce((a,b)=>a+b,0)}}
-  const span=Math.min(Math.PI,tot/R),pad=fs+40;c.width=Math.ceil(2*R+2*pad);c.height=Math.ceil(R+2*pad);
-  const cx=c.width/2,cy=pad+R,k=span/tot;g.font=fnt(fs);g.textAlign='center';g.textBaseline='middle';
-  glow(()=>{let a2=-Math.PI/2-span/2;chars.forEach((ch,i)=>{const da=ws[i]*k,m=a2+da/2;g.save();g.translate(cx+Math.cos(m)*R,cy+Math.sin(m)*R);g.rotate(m+Math.PI/2);g.fillText(ch,0,0);g.restore();a2+=da})});
-  const topY=488-fs*.15-(488-430)*f;ttlCv=c;ttlCv.cx=HC.x;ttlCv.cy=topY-pad+c.height/2}
-renderTitle();try{document.fonts.load("400 100px TitleF").then(renderTitle,()=>{})}catch(_){}
+  const latin=!/[^\x00-\u024F]/.test(t);
+  const fnt=s=>latin?("400 "+s+"px 'Snell Roundhand','Savoye LET','Apple Chancery','Brush Script MT','Dancing Script',cursive, TitleF, serif"):("italic 400 "+s+"px TitleF, 'Noto Serif Georgian','Noto Serif Armenian', Georgia, serif");
+  const tc=document.createElement('canvas'),tg=tc.getContext('2d');
+  let fs=latin?96:80;tg.font=fnt(fs);let w=tg.measureText(t).width;const MAXW=latin?820:780;if(w>MAXW){fs=Math.floor(fs*MAXW/w);tg.font=fnt(fs);w=tg.measureText(t).width}
+  const pad=40;tc.width=Math.ceil(w+2*pad);tc.height=Math.ceil(fs*1.9);tg.font=fnt(fs);tg.textAlign='center';tg.textBaseline='middle';
+  const glow=fn=>{tg.fillStyle='#fff6fb';tg.shadowColor='rgba(255,150,200,.95)';tg.shadowBlur=16;fn();tg.shadowBlur=4;fn();tg.shadowBlur=0;fn()};
+  glow(()=>tg.fillText(t,tc.width/2,tc.height/2));
+  /* лёгкая дуга: края ниже середины */
+  const A=Math.min(46,fs*.42),c=document.createElement('canvas');c.width=tc.width;c.height=tc.height+Math.ceil(A)+4;const g=c.getContext('2d');
+  const half=tc.width/2;for(let x=0;x<tc.width;x+=2){const d=(x+1-half)/half,dy=A*d*d;g.drawImage(tc,x,0,2,tc.height,x,dy,2,tc.height)}
+  ttlCv=c;ttlCv.cx=HC.x;ttlCv.cy=488+A*.35}
+function langHook(){}
+renderTitle();try{document.fonts.load("400 100px TitleF").then(renderTitle,()=>{});document.fonts.ready.then(renderTitle)}catch(_){}
 function save(){$('warn').hidden=store.set('chars',chars)}
 function trimBars(im){
   const w=im.naturalWidth||im.width,h=im.naturalHeight||im.height,k=Math.min(1,300/w),sw=Math.max(1,Math.round(w*k)),sh=Math.max(1,Math.round(h*k));
@@ -1241,7 +1261,7 @@ function drawPreviews(){
 }
 function buildSlots(){
   const box=$('slots');
-  box.innerHTML='<div class="card heroc"><span class="st">Героиня</span><canvas width="200" height="250" id="hprev"></canvas><div class="hcols"><div class="crow"><b>Платье:</b><span id="dsw"></span></div><div class="crow"><b>Волосы:</b><span id="hsw"></span></div></div></div>';
+  box.innerHTML='<div class="card heroc"><span class="st">'+T('heroine')+'</span><canvas width="200" height="250" id="hprev"></canvas><div class="hcols"><div class="crow"><b>'+T('dress')+'</b><span id="dsw"></span></div><div class="crow"><b>'+T('hair')+'</b><span id="hsw"></span></div></div></div>';
   const HC=['#9a6038','#6b3f24','#3e2c24','#3a78f5','#f0b428','#f04a0c','#f3dca0','#38c46a'];
   DRESS.forEach((d,n)=>{const b=document.createElement('button');b.className='sw'+(n===dressN?' on':'');b.style.background=d[1];b.title=d[0];b.setAttribute('aria-label','Платье: '+d[0]);b.onclick=()=>{dressN=n;store.set('dress',n);buildSlots()};$('dsw').appendChild(b)});
   HAIRS.forEach((h,n)=>{if(n===1)return;const b=document.createElement('button');b.className='sw'+(n===hairN?' on':'');b.style.background=HC[n];b.title=h[0];b.setAttribute('aria-label','Волосы: '+(n?h[0]:'каштановые'));b.onclick=()=>{hairN=n;store.set('hairc',n);buildSlots()};$('hsw').appendChild(b)});
@@ -1249,10 +1269,9 @@ function buildSlots(){
 }
 function levelUI(){document.querySelectorAll('[data-l]').forEach(b=>b.classList.toggle('on',+b.dataset.l===level))}
 document.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>{level=+b.dataset.l;store.set('level',level);levelUI()});
-function rateUI(){$('rate').innerHTML='<b>Лучший результат: '+best+'</b> <button class="sb" id="bClr">Сбросить</button>';
+function rateUI(){$('rate').innerHTML='<b>'+T('bestRes')+best+'</b> <button class="sb" id="bClr">'+T('reset')+'</button>';
   $('bClr').onclick=()=>{best=0;store.set('best',0);rateUI();ui()}}
-$('ttl').addEventListener('input',e=>{ttlText=e.target.value;store.set('title',ttlText);renderTitle()});
-$('bSet').onclick=()=>{$('ttl').value=ttlText===TTL_DEF?'':ttlText;rateUI();if(state==='play')pause();$('set').hidden=false;buildSlots();levelUI()};
+$('bSet').onclick=()=>{rateUI();if(state==='play')pause();$('set').hidden=false;buildSlots();levelUI()};
 $('bClose').onclick=()=>{$('set').hidden=true;assign()};
 
 
