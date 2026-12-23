@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#35409b">
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="icon-180.png">
-<meta name="apple-mobile-web-app-title" content="Eva games">
+<meta name="apple-mobile-web-app-title" content="Princess Eva">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -159,7 +159,7 @@ canvas{display:block}
       <div class="lv">Сложность: <button class="sb" data-l="0">Легко</button><button class="sb" data-l="1">Норма</button><button class="sb" data-l="2">Трудно</button></div>
       <p class="note" id="warn" hidden>Не удалось сохранить фото на телефоне. Они будут работать, пока открыта игра.</p>
       <div id="slots"></div>
-      <div id="ver">Версия 1.46</div>
+      <div id="ver">Версия 1.47</div>
     </div>
   </div>
 </div>
@@ -1014,11 +1014,11 @@ const PH='<svg viewBox="0 0 24 24" fill="none" stroke="#333" stroke-width="2" st
 const IOS=[
  {t:'Нажмите «Поделиться»',pic:'<div class="mk-ic">'+SH+'</div>',c:'Это квадрат со стрелкой вверх — внизу экрана Safari (стрелка показывает где). Если его не видно, нажмите «⋯» → «Поделиться».'},
  {t:'Выберите «На экран «Домой»»',pic:'<div class="mk-menu"><div class="mk-row">Добавить в избранное <span>☆</span></div><div class="mk-row hi">На экран «Домой» '+ADD+'</div><div class="mk-row">Найти на странице <span>⌕</span></div></div>',c:'Откроется меню. Пролистайте его вниз пальцем и нажмите этот пункт.'},
- {t:'Нажмите «Добавить»',pic:'<div class="mk-bar"><span class="cn">Отменить</span><b>Eva games</b><span class="add">Добавить</span></div>',c:'Кнопка справа вверху. Название «Eva games» оставьте как есть. Значок появится на экране.'}];
+ {t:'Нажмите «Добавить»',pic:'<div class="mk-bar"><span class="cn">Отменить</span><b>Princess Eva</b><span class="add">Добавить</span></div>',c:'Кнопка справа вверху. Название «Princess Eva» оставьте как есть. Значок появится на экране.'}];
 const AND=[
  {t:'Нажмите ⋮',pic:'<div class="mk-ic">'+DOTS+'</div>',c:'Три точки справа вверху в Chrome (стрелка показывает где).'},
  {t:'Выберите «Добавить на главный экран»',pic:'<div class="mk-menu"><div class="mk-row">История <span>⟲</span></div><div class="mk-row hi">Добавить на главный экран '+PH+'</div><div class="mk-row">Настройки <span>⚙</span></div></div>',c:'Может называться «Установить приложение». Если не видно — пролистайте меню вниз.'},
- {t:'Нажмите «Установить»',pic:'<div class="mk-bar"><b>Eva games</b><span class="add">Установить</span></div>',c:'Подождите пару секунд — значок появится на экране.'}];
+ {t:'Нажмите «Установить»',pic:'<div class="mk-bar"><b>Princess Eva</b><span class="add">Установить</span></div>',c:'Подождите пару секунд — значок появится на экране.'}];
 const ST=iOS?IOS:AND;let sn=0;
 const AR='<svg viewBox="0 0 24 24" fill="#ff9ad0" stroke="#fff" stroke-width="1.2"><path d="M12 22 4 12h5V2h6v10h5z"/></svg>';
 function arrow(on){const a=$('harrow');a.className='';a.innerHTML='';if(on){a.innerHTML=AR;a.className='on '+(iOS?'dn':'up');if(!iOS)a.querySelector('svg').style.transform='rotate(180deg)'}}
