@@ -166,7 +166,7 @@ canvas{display:block}
       <div class="lv"><span data-t="diff">Сложность:</span> <button class="sb" data-l="0" data-t="easy">Легко</button><button class="sb" data-l="1" data-t="norm">Норма</button><button class="sb" data-l="2" data-t="hard">Трудно</button></div>
       <p class="note" id="warn" hidden>Не удалось сохранить фото на телефоне. Они будут работать, пока открыта игра.</p>
       <div id="slots"></div>
-      <div id="ver"><span data-t="ver">Версия</span> 1.51</div>
+      <div id="ver"><span data-t="ver">Версия</span> 1.52</div>
     </div>
   </div>
 </div>
@@ -181,6 +181,7 @@ ka:{caught:'დაჭერილი',best:'რეკორდი:',start:'დ�
 hy:{caught:'Բռնված',best:'Ռեկորդ՝',start:'Սկսել',pause:'Դադար',newChars:'Նոր կերպարներ։',newBest:'Նոր ռեկորդ՝ ',over:'Խաղն ավարտվեց․ բռնված է ',bestRes:'Լավագույն արդյունք՝ ',streak:'Շարք ',turnT:'Շրջեք հեռախոսը',turnC:'Խաղը ամբողջ էկրանով է՝ հորիզոնական դիրքում',turnS:'Եթե էկրանը չի պտտվում, Կառավարման կենտրոնում անջատեք կողմնորոշման կողպումը',tick:'❤ Բռնեք սրտիկները էկրանի եզրերի կոճակներով • Ոսկե սիրտը լրացուցիչ կյանք է տալիս • Բաց թողած սրտերը կոտրվում են',settings:'Կարգավորումներ',done:'Պատրաստ է',lang:'Լեզու՝',sky:'Գրություն երկնքում՝',diff:'Բարդություն՝',easy:'Հեշտ',norm:'Միջին',hard:'Դժվար',reset:'Զրոյացնել',heroine:'Հերոսուհի',dress:'Զգեստ՝',hair:'Մազեր՝',ver:'Տարբերակ',title:'Արքայադուստր Եվա',openT:'Բացեք խաղը {B}-ում',openC:'Խաղը գլխավոր էկրանին կարելի է ավելացնել միայն {B}-ից։',openB:'Բացել {B}-ում',later:'Ավելի ուշ',failT:'Չբացվե՞ց',copyS:'Պատճենեք հղումը',copyB:'Պատճենել հղումը',copied:'Պատճենված է ✓',openBr:'Բացեք',paste:'Հպեք վերևի հասցեի տողին և տեղադրեք հղումը',back:'Հետ',tapHere:'Հպեք այստեղ',hintI:'Այնուհետև գտեք «Add to Home Screen» / «На экран «Домой»» {I} և հպեք «Add» / «Добавить»',hintA:'Այնուհետև «Add to Home screen» {I} → «Install»'},
 ru:{caught:'Поймано',best:'Лучший:',start:'Старт',pause:'Пауза',newChars:'Новые персонажи!',newBest:'Новый лучший результат: ',over:'Игра окончена: поймано ',bestRes:'Лучший результат: ',streak:'Серия ',turnT:'Поверните телефон',turnC:'Игра идёт на весь экран в горизонтальном положении',turnS:'Если экран не поворачивается, выключите блокировку ориентации в Пункте управления',tick:'❤ Ловите сердечки кнопками по краям экрана • Золотое сердце добавляет жизнь • Пропущенные сердца разбиваются',settings:'Настройки',done:'Готово',lang:'Язык:',sky:'Надпись на небе:',diff:'Сложность:',easy:'Легко',norm:'Норма',hard:'Трудно',reset:'Сбросить',heroine:'Героиня',dress:'Платье:',hair:'Волосы:',ver:'Версия',title:'Принцесса Ева',openT:'Откройте игру в {B}',openC:'Поставить игру на экран телефона можно только из {B}.',openB:'Открыть в {B}',later:'Позже',failT:'Не открылось?',copyS:'Скопируйте ссылку',copyB:'Скопировать ссылку',copied:'Скопировано ✓',openBr:'Откройте',paste:'Нажмите на адресную строку вверху и вставьте ссылку',back:'Назад',tapHere:'Нажмите сюда',hintI:'Затем найдите строку «На экран «Домой»» {I} и нажмите «Добавить»',hintA:'Затем «Добавить на главный экран» {I} → «Установить»'}};
 let LANG=(()=>{try{return JSON.parse(localStorage.getItem('love_lang'))}catch(e){return null}})();
+(()=>{try{const q=new URLSearchParams(location.search).get('lang');if(q&&I18N[q]){LANG=q;localStorage.setItem('love_lang',JSON.stringify(q));history.replaceState(null,'',location.pathname+location.hash)}}catch(e){}})();
 const T=k=>{const d=I18N[LANG||'ru']||I18N.ru;return d[k]!=null?d[k]:(I18N.ru[k]||k)};
 const TITLES=Object.values(I18N).map(d=>d.title).concat(['Поцелуи для Евы']);
 function applyLang(){document.documentElement.lang=LANG||'ru';
@@ -1046,7 +1047,7 @@ function step(){const x=ST[sn];$('hsN').textContent='Шаг '+(sn+1)+' из '+ST
   $('hsBack').style.display=sn?'':'none';$('hsNext').textContent=sn<ST.length-1?'Понятно, дальше':'Начать установку';arrow(sn===0)}
 function view(v){['Open','Fail','Inst'].forEach(k=>$('hv'+k).classList.toggle('on',k.toLowerCase()===v));if(v==='inst'){sn=0;step()}else arrow(false)}
 const close=()=>{$('how').classList.remove('on');arrow(false)};
-const GAME_URL='https://robdrh369-byte.github.io/Eva-games/',gameUrl=()=>/^https?:/.test(location.href)?location.href.split('#')[0]:GAME_URL;
+const GAME_URL='https://robdrh369-byte.github.io/Eva-games/',gameUrl=()=>{const b=/^https?:/.test(location.href)?location.href.split('#')[0].split('?')[0]:GAME_URL;return LANG?b+'?lang='+LANG:b};
 $('hOpenB').addEventListener('click',()=>{const u=gameUrl();setTimeout(()=>{if(document.visibilityState==='visible')view('fail')},2000);
   location.href=iOS?('x-safari-'+u):('intent://'+u.replace(/^https?:\/\//,'')+'#Intent;scheme=https;package=com.android.chrome;end')});
 $('hCopy').addEventListener('click',()=>{const u=gameUrl(),done=()=>{$('hCopy').textContent=T('copied')};
